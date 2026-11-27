@@ -125,7 +125,7 @@ void F3D_cl_View::OnMouseMove(UINT nFlags, CPoint point)
 	if(GetAsyncKeyState(VK_SHIFT) < 0) nFlags |= MK_SHIFT;
 	if(GetAsyncKeyState(VK_CONTROL) < 0) nFlags |= MK_CONTROL;
 
-	/* Curseur spécial */
+	/* Curseur spï¿½cial */
 	CWnd::OnMouseMove(nFlags, point);
 
 	bool mouseCapture, keyboardCapture;
@@ -1854,6 +1854,9 @@ BOOL F3D_cl_View::OnMouseWheel(UINT nFlags, short zDelta, CPoint pt)
 		::SetCursor(AfxGetApp()->LoadStandardCursor(IDC_ARROW));
 		goto endOnMouseWheel;
 	}
+
+	ScreenToClient(&pt);
+
 	if (pst_World->b_IsSplitScreen) {
 		CRect   o_Rect;
 
