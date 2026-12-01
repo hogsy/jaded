@@ -9,7 +9,8 @@
 #include "Precomp.h"
 
 #include "../../Shared/MainSharedSystem.h"
-#include "../../Shared/Profiler.h"
+
+#include "core/core_profiler.h"
 
 #include "BASe/CLIbrary/CLIwin.h"
 #include "TABles/TABles.h"
@@ -208,7 +209,7 @@ void DisplayAttach( GDI_tdst_DisplayData *_pst_DD )
  */
 static void s_Display( HWND h, GDI_tdst_DisplayData *_pst_DD )
 {
-	JADED_PROFILER_START();
+	CORE_PROFILER_START();
 
 	/*~~~~~~~~~~~~~~~~~~~~~~~~*/
 	extern void MEM_Defrag( int );
@@ -229,7 +230,7 @@ static void s_Display( HWND h, GDI_tdst_DisplayData *_pst_DD )
 
 	GDI_AfterDisplay( _pst_DD );
 
-	JADED_PROFILER_END();
+	CORE_PROFILER_END();
 }
 
 extern "C" bool ImGuiInterface_ProcessEvents( const SDL_Event *event );
@@ -240,7 +241,7 @@ extern "C" bool ImGuiInterface_ProcessEvents( const SDL_Event *event );
  */
 static void s_InitBeforeTrame( void )
 {
-	JADED_PROFILER_START();
+	CORE_PROFILER_START();
 
 	ENG_gp_Display = jaded::sys::launchOperations.editorMode ? nullptr : s_Display;
 	ENG_gp_Input   = INO_Update;
@@ -276,7 +277,7 @@ static void s_InitBeforeTrame( void )
 #	endif
 #endif
 
-	JADED_PROFILER_END();
+	CORE_PROFILER_END();
 }
 
 /*
@@ -305,7 +306,7 @@ static BOOL sfnb_EndGame( void )
  */
 void s_HandleWinMessages( void )
 {
-	JADED_PROFILER_START();
+	CORE_PROFILER_START();
 
 	float f_StartTimeEditors = TIM_f_Clock_TrueRead();
 
@@ -343,7 +344,7 @@ void s_HandleWinMessages( void )
 
 	sgb_EngineRender = TRUE;
 
-	JADED_PROFILER_END();
+	CORE_PROFILER_END();
 }
 
 /*$2
@@ -1030,7 +1031,7 @@ extern "C" void MEM_dbg_FindLastAllocatedCluster( void );
  */
 static void s_OneTrame( void )
 {
-	JADED_PROFILER_START();
+	CORE_PROFILER_START();
 
 	PRO_StartTrameRaster( &ENG_gpst_RasterEng_OneLoop );
 
@@ -1080,17 +1081,17 @@ static void s_OneTrame( void )
 	/* Sound & textures */
 	if ( MAI_gst_MainHandles.pst_DisplayData )
 	{
-		jaded::sys::profiler.StartProfiling( "SND_Update" );
+		core::profiler.StartProfiling( "SND_Update" );
 		SND_Update( &MAI_gst_MainHandles.pst_DisplayData->st_Camera.st_Matrix );
-		jaded::sys::profiler.EndProfiling( "SND_Update" );
+		core::profiler.EndProfiling( "SND_Update" );
 
-		jaded::sys::profiler.StartProfiling( "TEX_Procedural_Update" );
+		core::profiler.StartProfiling( "TEX_Procedural_Update" );
 		TEX_Procedural_Update( MAI_gst_MainHandles.pst_DisplayData );
-		jaded::sys::profiler.EndProfiling( "TEX_Procedural_Update" );
+		core::profiler.EndProfiling( "TEX_Procedural_Update" );
 
-		jaded::sys::profiler.StartProfiling( "TEX_Anim_Update" );
+		core::profiler.StartProfiling( "TEX_Anim_Update" );
 		TEX_Anim_Update( MAI_gst_MainHandles.pst_DisplayData );
-		jaded::sys::profiler.EndProfiling( "TEX_Anim_Update" );
+		core::profiler.EndProfiling( "TEX_Anim_Update" );
 	}
 
 #ifdef JADEFUSION
@@ -1290,7 +1291,7 @@ static void s_OneTrame( void )
 	/* End of loop */
 	PRO_StopTrameRaster( &ENG_gpst_RasterEng_OneLoop );
 
-	JADED_PROFILER_END();
+	CORE_PROFILER_END();
 }
 
 /*
@@ -1395,7 +1396,7 @@ void ENG_Loop( void )
 
 	while ( !sfnb_EndGame() )
 	{
-		jaded::sys::profiler.StartProfiling( "Main Loop" );
+		core::profiler.StartProfiling( "Main Loop" );
 
 		s_InitBeforeTrame();
 
@@ -1405,7 +1406,7 @@ void ENG_Loop( void )
 			s_OneTrame();
 		}
 
-		jaded::sys::profiler.EndProfiling( "Main Loop" );
+		core::profiler.EndProfiling( "Main Loop" );
 
 #ifdef ACTIVE_EDITORS
 		if ( ENG_gb_OneStepEngine ) break;

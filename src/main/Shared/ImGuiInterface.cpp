@@ -6,15 +6,17 @@
 
 #include "MainSharedSystem.h"
 #include "ImGuiInterface.h"
-#include "Profiler.h"
 
 #include "GDInterface/GDInterface.h"
 
+#include "core/core_profiler.h"
 #include "core/core_logger.h"
 
 #define IMGUI_DEFINE_MATH_OPERATORS
 #include "extern/imgui/imgui.cpp"
 #include "extern/imgui/imgui_widgets.cpp"
+#include "extern/imgui/imgui_draw.cpp"
+#include "extern/imgui/imgui_tables.cpp"
 #include "extern/imgui/imgui_demo.cpp"
 
 #include "extern/imguinotify/ImGuiNotify.hpp"
@@ -266,7 +268,7 @@ extern "C" bool ImGuiInterface_ProcessEvents( const SDL_Event *event )
 
 static void ShowPerformanceOverlay()
 {
-	if ( !jaded::sys::profiler.GetState() )
+	if ( !profiler.GetState() )
 	{
 		return;
 	}
@@ -290,7 +292,7 @@ static void ShowPerformanceOverlay()
 
 		// temp crap...
 		ImGui::Separator();
-		const jaded::sys::Profiler::ProfileMap &profSets = jaded::sys::profiler.GetProfilerSets();
+		const Profiler::ProfileMap &profSets = profiler.GetProfilerSets();
 		for ( auto i : profSets )
 		{
 			ImGui::Text( "%s : %f", i.first.c_str(), i.second.GetTimeTaken() );

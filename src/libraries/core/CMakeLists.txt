@@ -3,6 +3,7 @@ add_library(Jaded-Core STATIC
         fs/fs_pak.cpp
         fs/fs_project.cpp
         core_logger.cpp
+        core_profiler.cpp
 )
 
 target_link_libraries(Jaded-Core lz4_static)

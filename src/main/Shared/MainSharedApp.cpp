@@ -14,7 +14,9 @@
 #include "MainSharedSystem.h"
 
 #include "core/fs/fs.h"
+
 #include "core/core_logger.h"
+#include "core/core_profiler.h"
 
 #if CORE_SYSTEM == CORE_SYSTEM_WINDOWS
 #	include "Res/Res.h"
@@ -32,65 +34,12 @@
 
 #include "ImGuiInterface.h"
 
-#include "Profiler.h"
-
 #if defined( _MSC_VER )
 #	pragma comment( lib, "SDL3.lib" )
 #endif
 
-jaded::sys::Profiler jaded::sys::profiler;
-
 static SDL_Window   *sdlWindow;
 static SDL_GLContext sdlGLContext;
-
-/******************************************************************/
-/******************************************************************/
-
-void jaded::sys::Profiler::StartProfiling( const std::string &set )
-{
-	if ( !isActive )
-	{
-		return;
-	}
-
-	auto i = profSets.find( set );
-	if ( i == profSets.end() )
-	{
-		profSets.emplace( set, Profile() );
-		return;
-	}
-
-	i->second.Start();
-}
-
-double jaded::sys::Profiler::EndProfiling( const std::string &set )
-{
-	if ( !isActive )
-	{
-		return 0;
-	}
-
-	auto i = profSets.find( set );
-	assert( i != profSets.end() );
-	i->second.End();
-
-	return i->second.GetTimeTaken();
-}
-
-// The below should work with the old BeginRaster / EndRaster macros
-
-extern "C" void Jaded_Profiler_StartProfiling( unsigned int set )
-{
-	jaded::sys::profiler.StartProfiling( std::to_string( set ) );
-}
-
-extern "C" void Jaded_Profiler_EndProfiling( unsigned int set )
-{
-	jaded::sys::profiler.EndProfiling( std::to_string( set ) );
-}
-
-/******************************************************************/
-/******************************************************************/
 
 static std::string logPath;
 
@@ -305,7 +254,7 @@ static void     ParseStartupParameters()
 
 		if ( jaded::sys::launchArguments[ i ] == std::string( "/profile" ) )
 		{
-			jaded::sys::profiler.SetActive( true );
+			core::profiler.SetActive( true );
 			ENG_gb_LimitFPS = false;
 			continue;
 		}
