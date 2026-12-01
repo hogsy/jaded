@@ -10,18 +10,11 @@
 
 #include "GDInterface/GDInterface.h"
 
-#include "AIengine.h"
-#include "AIdebug.h"
-
-#include "EDIapp.h"
-
 #include "core/core_logger.h"
 
 #define IMGUI_DEFINE_MATH_OPERATORS
 #include "extern/imgui/imgui.cpp"
 #include "extern/imgui/imgui_widgets.cpp"
-#include "extern/imgui/imgui_draw.cpp"
-#include "extern/imgui/imgui_tables.cpp"
 #include "extern/imgui/imgui_demo.cpp"
 
 #include "extern/imguinotify/ImGuiNotify.hpp"
