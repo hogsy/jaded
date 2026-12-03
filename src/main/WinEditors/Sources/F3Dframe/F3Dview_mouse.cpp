@@ -125,7 +125,7 @@ void F3D_cl_View::OnMouseMove(UINT nFlags, CPoint point)
 	if(GetAsyncKeyState(VK_SHIFT) < 0) nFlags |= MK_SHIFT;
 	if(GetAsyncKeyState(VK_CONTROL) < 0) nFlags |= MK_CONTROL;
 
-	/* Curseur spï¿½cial */
+	/* Curseur spécial */
 	CWnd::OnMouseMove(nFlags, point);
 
 	bool mouseCapture, keyboardCapture;

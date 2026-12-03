@@ -1404,7 +1404,7 @@ BOOL EDI_cl_App::InitInstance()
 
 	/*
 	 * To break system when an allocation with a given number is made. When they are
-	 * memory leaks, the allocation number is given into braces. ï¿½
+	 * memory leaks, the allocation number is given into braces. £
 	 * Set "dbgbreak" to 1 and "val" to the number of the allocation you want to stop.
 	 */
 
@@ -1457,8 +1457,8 @@ BOOL EDI_cl_App::InitInstance()
 	MAI_gst_MainHandles.h_OwnerWindow = mpo_MainFrame->m_hWnd;
 
 	/*
-	 * en cas de binarisation : force la vue 3D ï¿½ ï¿½tre visible sinon le monde ne sera
-	 * pas attachï¿½ ï¿½ la vue et donc les textures ne seront pas chargï¿½es
+	 * en cas de binarisation : force la vue 3D à étre visible sinon le monde ne sera
+	 * pas attaché à la vue et donc les textures ne seront pas chargées
 	 */
 	if ( LOA_gb_SpeedMode )
 	{
