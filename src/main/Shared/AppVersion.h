@@ -9,7 +9,7 @@
 #define JADED_TOSTRING( A )    JADED_STRINGIFY( A )
 
 #define JADED_VERSION_MAJOR 0
-#define JADED_VERSION_MINOR 4
+#define JADED_VERSION_MINOR 5
 #define JADED_VERSION_PATCH 0
 
 namespace jaded
