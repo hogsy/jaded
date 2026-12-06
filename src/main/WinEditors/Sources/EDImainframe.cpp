@@ -8,6 +8,9 @@
 
 
 #include "Precomp.h"
+
+#include "acm/acm.h"
+
 #ifdef ACTIVE_EDITORS
 #include "BASe/CLIbrary/CLIstr.h"
 #include "BASe/CLIbrary/CLImem.h"
@@ -61,6 +64,10 @@
 #include "../main/Shared/AppVersion.h"
 
 #include "DATaControl/DATCPerforce.h"
+
+#	include "core/core_logger.h"
+#	include "core/fs/fs.h"
+
 /*$4
  ***********************************************************************************************************************
     GLOBAL VARS
@@ -217,9 +224,7 @@ BOOL EDI_cl_MainFrame::OnCreateClient(LPCREATESTRUCT lpcs, CCreateContext *pCont
 	LOGFONT *plf;
 	int		i;
 	UINT	ar[3] = { 0, 1, 2 };
-	L_FILE	x_File;
 	CBitmap o_Bmp, o_Bmp1;
-	char	asz_Path[L_MAX_PATH], *psz_Temp;
 	/*~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 	/* App icon */
@@ -362,51 +367,50 @@ BOOL EDI_cl_MainFrame::OnCreateClient(LPCREATESTRUCT lpcs, CCreateContext *pCont
 		po_GetViewWithNum(i)->SetItemSize(CSize(70, 16));
 
 	/* First init all default values. */
-	mst_ExternIni.asz_DataBigFileName[0] = '\0';
-	mst_ExternIni.st_Placement.length = sizeof(WINDOWPLACEMENT);
-	mst_ExternIni.st_Placement.flags = WPF_RESTORETOMAXIMIZED;
-	mst_ExternIni.st_Placement.showCmd = SW_SHOWMAXIMIZED;
-	mst_ExternIni.st_Placement.ptMinPosition.x = -1;
-	mst_ExternIni.st_Placement.ptMinPosition.y = -1;
-	mst_ExternIni.st_Placement.ptMaxPosition.x = -1;
-	mst_ExternIni.st_Placement.ptMaxPosition.y = -1;
-	mst_ExternIni.st_Placement.rcNormalPosition.left = 0;
-	mst_ExternIni.st_Placement.rcNormalPosition.top = 0;
-	mst_ExternIni.st_Placement.rcNormalPosition.right = 300;
+	mst_ExternIni.st_Placement.length                  = sizeof( WINDOWPLACEMENT );
+	mst_ExternIni.st_Placement.flags                   = WPF_RESTORETOMAXIMIZED;
+	mst_ExternIni.st_Placement.showCmd                 = SW_SHOWMAXIMIZED;
+	mst_ExternIni.st_Placement.ptMinPosition.x         = -1;
+	mst_ExternIni.st_Placement.ptMinPosition.y         = -1;
+	mst_ExternIni.st_Placement.ptMaxPosition.x         = -1;
+	mst_ExternIni.st_Placement.ptMaxPosition.y         = -1;
+	mst_ExternIni.st_Placement.rcNormalPosition.left   = 0;
+	mst_ExternIni.st_Placement.rcNormalPosition.top    = 0;
+	mst_ExternIni.st_Placement.rcNormalPosition.right  = 300;
 	mst_ExternIni.st_Placement.rcNormalPosition.bottom = 300;
-	mst_ExternIni.b_SynchroEditorsData = FALSE;
-	L_strcpy(mst_ExternIni.asz_PathHelp, "Help/");
+	mst_ExternIni.b_SynchroEditorsData                 = FALSE;
 
-	/* Load external ini file. */
-	L_strcpy(asz_Path, EDI_go_TheApp.m_pszHelpFilePath);
-	psz_Temp = L_strrchr(asz_Path, '\\');
-	if(!psz_Temp) psz_Temp = L_strrchr(asz_Path, '/');
-	if(psz_Temp)
-		L_strcpy(psz_Temp + 1, EDI_Csz_ExternalIniFile);
-	else
-		L_strcpy(asz_Path, EDI_Csz_ExternalIniFile);
-
-	if(!L_access(asz_Path, 0))
+	AcmBranch *root = acm_load_file( EDI_Csz_UserConfig, "config" );
+	if ( root == nullptr )
 	{
-		x_File = L_fopen(asz_Path, L_fopen_RB);
-		if(CLI_FileOpen(x_File))
-		{
-			L_fread(&mst_ExternIni, sizeof(mst_ExternIni), 1, x_File);
-			L_fclose(x_File);
-		}
+		root = acm_load_file( EDI_Csz_DefaultConfig, "config" );
 	}
 
-	/* Check structure */
-_Try_
-	ERR_X_Error
-	(
-		mst_ExternIni.st_Placement.length == sizeof(WINDOWPLACEMENT),
-		EDI_ERR_Csz_IniCorrupt,
-		EDI_Csz_ExternalIniFile
-	);
+	if ( root != nullptr )
+	{
+		mst_ExternIni.asz_DataBigFileName = acm_get_string( root, "dataBigFileName", mst_ExternIni.asz_DataBigFileName.c_str() );
+		mst_ExternIni.asz_PathHelp        = acm_get_string( root, "pathHelp", mst_ExternIni.asz_PathHelp.c_str() );
 
-_Catch_
-_End_
+		mst_ExternIni.b_SynchroEditorsData = acm_get_bool( root, "synchroEditorsData", mst_ExternIni.b_SynchroEditorsData );
+
+		AcmBranch *child;
+		if ( ( child = acm_get_child( root, "placement" ) ) != nullptr )
+		{
+			mst_ExternIni.st_Placement.flags                   = acm_get_int( child, "flags", mst_ExternIni.st_Placement.flags );
+			mst_ExternIni.st_Placement.showCmd                 = acm_get_int( child, "showCmd", mst_ExternIni.st_Placement.showCmd );
+			mst_ExternIni.st_Placement.ptMinPosition.x         = acm_get_int( child, "minPositionX", mst_ExternIni.st_Placement.ptMinPosition.x );
+			mst_ExternIni.st_Placement.ptMinPosition.y         = acm_get_int( child, "minPositionY", mst_ExternIni.st_Placement.ptMinPosition.y );
+			mst_ExternIni.st_Placement.ptMaxPosition.x         = acm_get_int( child, "maxPositionX", mst_ExternIni.st_Placement.ptMaxPosition.x );
+			mst_ExternIni.st_Placement.ptMaxPosition.y         = acm_get_int( child, "maxPositionY", mst_ExternIni.st_Placement.ptMaxPosition.y );
+			mst_ExternIni.st_Placement.rcNormalPosition.left   = acm_get_int( child, "normalPositionLeft", mst_ExternIni.st_Placement.rcNormalPosition.left );
+			mst_ExternIni.st_Placement.rcNormalPosition.top    = acm_get_int( child, "normalPositionTop", mst_ExternIni.st_Placement.rcNormalPosition.top );
+			mst_ExternIni.st_Placement.rcNormalPosition.right  = acm_get_int( child, "normalPositionRight", mst_ExternIni.st_Placement.rcNormalPosition.right );
+			mst_ExternIni.st_Placement.rcNormalPosition.bottom = acm_get_int( child, "normalPositionBottom", mst_ExternIni.st_Placement.rcNormalPosition.bottom );
+		}
+
+		acm_branch_destroy( root );
+	}
+
 	/* Open last project */
 _Try_
 	ENG_gb_GlobalLock = TRUE;
@@ -419,18 +423,18 @@ _Try_
 		g_bNewlyCreatedBF = true;
 	}
 
-	if(*EDI_go_TheApp.masz_ToOpen)
+	if ( *EDI_go_TheApp.masz_ToOpen )
 	{
-		OpenProject(EDI_go_TheApp.masz_ToOpen);
+		OpenProject( EDI_go_TheApp.masz_ToOpen );
 	}
-	else
+	else if ( !OpenProject( mst_ExternIni.asz_DataBigFileName.c_str() ) )
 	{
-		OpenProject(mst_ExternIni.asz_DataBigFileName);
+		mst_ExternIni.asz_DataBigFileName.clear();
 	}
 
 	ENG_gb_GlobalLock = FALSE;
 _Catch_
-	mst_ExternIni.asz_DataBigFileName[0] = '\0';
+	mst_ExternIni.asz_DataBigFileName.clear();
 _End_
 	RecalcLayout();
 
@@ -797,13 +801,13 @@ void EDI_cl_MainFrame::UpdateMainFrameTitle( void )
 {
 	std::string title = jaded::APP_NAME + std::string( " " ) + jaded::GetReleaseVersion() + " | ";
 
-	if ( mst_ExternIni.asz_DataBigFileName[ 0 ] == '\0' )
+	if ( *BIG_gst.asz_Name == '\0' )
 	{
 		title += "No Open Project";
 	}
 	else
 	{
-		title += mst_ExternIni.asz_DataBigFileName;
+		title += BIG_gst.asz_Name;
 	}
 
 	SetWindowText( title.c_str() );
@@ -825,7 +829,7 @@ void EDI_cl_MainFrame::SizePanesDialogBar(EDI_cl_BaseFrame *_po_Edit)
 
 	_po_Edit->mpo_DialogBar->GetWindowRect(o_Rect);
 	cxx = o_Rect.right - o_Rect.left;
-    
+
     if (_po_Edit->mst_Def.i_Type == EDI_IDEDIT_TEXTURE)
     {
         w1 = 2;
@@ -868,7 +872,7 @@ BOOL EDI_cl_MainFrame::OnEraseBkgnd(CDC *pDC)
 	/*~~~~~~~~~~~*/
 
 	x_Col = GetSysColor(COLOR_3DSHADOW);
-	if(mst_ExternIni.asz_DataBigFileName[0] == '\0')
+	if( BIG_Handle() != nullptr )
 	{
 		GetWindowRect(&o_Rect);
 		ScreenToClient(&o_Rect);
@@ -937,30 +941,48 @@ void EDI_cl_MainFrame::OnClose(void)
  =======================================================================================================================
  =======================================================================================================================
  */
-void EDI_cl_MainFrame::SaveExternIni(void)
+void EDI_cl_MainFrame::SaveExternIni( void )
 {
-	/*~~~~~~~~~~~~~~~~~~~~~~~~~*/
-	L_FILE	x_File;
-	char	asz_Path[L_MAX_PATH];
-	char	*psz_Temp;
-	/*~~~~~~~~~~~~~~~~~~~~~~~~~*/
+	GetWindowPlacement( &mst_ExternIni.st_Placement );
 
-	GetWindowPlacement(&mst_ExternIni.st_Placement);
-
-	L_strcpy(asz_Path, EDI_go_TheApp.m_pszHelpFilePath);
-	psz_Temp = L_strrchr(asz_Path, '\\');
-	if(!psz_Temp) psz_Temp = L_strrchr(asz_Path, '/');
-	if(psz_Temp)
-		L_strcpy(psz_Temp + 1, EDI_Csz_ExternalIniFile);
-	else
-		L_strcpy(asz_Path, EDI_Csz_ExternalIniFile);
-
-	x_File = L_fopen(asz_Path, L_fopen_WB);
-	if(CLI_FileOpen(x_File))
+	AcmBranch *root = acm_push_object( nullptr, "config" );
+	if ( root == nullptr )
 	{
-		L_fwrite(&mst_ExternIni, sizeof(mst_ExternIni), 1, x_File);
-		L_fclose(x_File);
+		CORE_LOGGER_WARN( "Failed to create config object: %s\n", acm_get_error_message() );
+		return;
 	}
+
+	acm_push_string( root, "dataBigFileName", mst_ExternIni.asz_DataBigFileName.c_str(), true );
+	acm_push_string( root, "pathHelp", mst_ExternIni.asz_PathHelp.c_str(), true );
+	acm_push_bool( root, "synchroEditorsData", mst_ExternIni.b_SynchroEditorsData );
+
+	AcmBranch *child = acm_push_object( root, "placement" );
+	if ( child != nullptr )
+	{
+		acm_push_i32( child, "flags", mst_ExternIni.st_Placement.flags );
+		acm_push_i32( child, "showCmd", mst_ExternIni.st_Placement.showCmd );
+
+		acm_push_i32( child, "minPositionX", mst_ExternIni.st_Placement.ptMinPosition.x );
+		acm_push_i32( child, "minPositionY", mst_ExternIni.st_Placement.ptMinPosition.y );
+		acm_push_i32( child, "maxPositionX", mst_ExternIni.st_Placement.ptMaxPosition.x );
+		acm_push_i32( child, "maxPositionY", mst_ExternIni.st_Placement.ptMaxPosition.y );
+
+		acm_push_i32( child, "normalPositionLeft", mst_ExternIni.st_Placement.rcNormalPosition.left );
+		acm_push_i32( child, "normalPositionTop", mst_ExternIni.st_Placement.rcNormalPosition.top );
+		acm_push_i32( child, "normalPositionRight", mst_ExternIni.st_Placement.rcNormalPosition.right );
+		acm_push_i32( child, "normalPositionBottom", mst_ExternIni.st_Placement.rcNormalPosition.bottom );
+	}
+	else
+	{
+		CORE_LOGGER_WARN( "Failed to create config placement object: %s\n", acm_get_error_message() );
+	}
+
+	if ( !acm_write_file( EDI_Csz_UserConfig, root, ACM_FILE_TYPE_UTF8 ) )
+	{
+		CORE_LOGGER_WARN( "Failed to write config (%s): %s\n", EDI_Csz_UserConfig, acm_get_error_message() );
+	}
+
+	acm_branch_destroy( root );
 }
 
 /*
@@ -989,7 +1011,7 @@ void EDI_cl_MainFrame::OnExit(void)
     Aim:    To open an existing project.
  =======================================================================================================================
  */
-void EDI_cl_MainFrame::OpenProject(const char *_psz_Name)
+bool EDI_cl_MainFrame::OpenProject( const char *_psz_Name )
 {
 	/*~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 	char	asz_Name[255];
@@ -999,11 +1021,10 @@ void EDI_cl_MainFrame::OpenProject(const char *_psz_Name)
 	FILE	*f;
 	/*~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-	/* Invalid project name */
-	if((_psz_Name == NULL) || (*_psz_Name == '\0'))
+	if ( _psz_Name == nullptr || *_psz_Name == '\0' || !core::fs::FileSystem::DoesLocalFileExist( _psz_Name ) )
 	{
-		mo_BigSplitter.ShowWindow(SW_HIDE);
-		return;
+		mo_BigSplitter.ShowWindow( SW_HIDE );
+		return false;
 	}
 
 	// read BF platform
@@ -1035,7 +1056,7 @@ void EDI_cl_MainFrame::OpenProject(const char *_psz_Name)
 	if( strlen( szPlatform ) == 0 )
 	{
 		M_MF( )->MessageBox( "Could not determine target platform! Make sure the drive where your BF is stored is an NTFS drive!", "Error", MB_OK | MB_ICONERROR );
-		return;
+		return false;
 	}
 
 #ifndef JADEFUSION //POPOWARNING TEST PLATEFORME
@@ -1045,14 +1066,14 @@ void EDI_cl_MainFrame::OpenProject(const char *_psz_Name)
 		char szMessage[ 256 ];
 		sprintf( szMessage, "Can not open file. This BF is intended to be used with the %s editor!", szPlatform );
 		M_MF( )->MessageBox( szMessage, "Platform mismatch!", MB_OK | MB_ICONERROR );
-		return;
+		return false;
 	}
 #endif
 	// at this point, platform is ok
 
 	psz_Temp = L_strrchr(_psz_Name, '/');
 	if(!psz_Temp) psz_Temp = L_strrchr(_psz_Name, '\\');
-	if(psz_Temp) 
+	if(psz_Temp)
 		sprintf(asz_Name, "Loading project %s", psz_Temp + 1);
 	else
 		sprintf(asz_Name, "Loading project");
@@ -1092,7 +1113,7 @@ _Try_
 	/* Open bigfile */
 	if (!BIG_Open(_psz_Name))
 	{
-		return;
+		return false;
 	}
 
 	/* Create base hierarchy */
@@ -1118,7 +1139,7 @@ _Try_
 	SynchronizeEditorsData(TRUE);
 
 	/* New project name */
-	L_strcpy(mst_ExternIni.asz_DataBigFileName, _psz_Name);
+	mst_ExternIni.asz_DataBigFileName = core::fs::FileSystem::GetRelativePath( _psz_Name );
 
 	/* Init for engine */
 	if(EDI_gpo_EnterWnd)
@@ -1165,6 +1186,7 @@ _End_
 	//	) ExitProcess(0);
 	//}
 
+	return true;
 }
 
 /*
@@ -1185,19 +1207,15 @@ BOOL EDI_cl_MainFrame::b_CloseProject(BOOL _b_Update)
 
 	EDI_gb_HasClosed = TRUE;
 
-	/* Is there a project ? */
-	if(mst_ExternIni.asz_DataBigFileName[0] != '\0')
+	/* Close bigfile */
+	if ( BIG_Handle() != nullptr )
 	{
-		/* Close bigfile */
-		if(BIG_Handle() != NULL)
-		{
-_Try_
-			BIG_Close();
-			ENG_CloseEngine();
-_Catch_
-_End_
-			BIG_Handle() = NULL;
-		}
+		_Try_
+		BIG_Close();
+		ENG_CloseEngine();
+		_Catch_
+		_End_
+		BIG_Handle() = nullptr;
 	}
 
 	DestroyVssFile();
@@ -1209,7 +1227,7 @@ _End_
 		::SetMenu(GetSafeHwnd(), ::LoadMenu(AfxGetInstanceHandle(), MAKEINTRESOURCE(MAINFRAME_IDM_MENU)));
 
 		/* No more file name project */
-		mst_ExternIni.asz_DataBigFileName[0] = '\0';
+		mst_ExternIni.asz_DataBigFileName.clear();
 
 		/* Update title */
 		UpdateMainFrameTitle();

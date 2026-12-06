@@ -33,15 +33,11 @@
 BOOL EDI_cl_App::SearchHelp(char *_psz_Name, BOOL)
 {
 	/*~~~~~~~~~~~~~~~~~~~*/
-	char	*sz_Path;
 	char	asz_Name[1048];
 	/*~~~~~~~~~~~~~~~~~~~*/
 
-	sz_Path = M_MF()->mst_ExternIni.asz_PathHelp;
-	if(!(*sz_Path)) L_strcpy(sz_Path, "Help/");
-	if ( ( sz_Path[ strlen( sz_Path ) - 1 ] != '/' ) && ( sz_Path[ strlen( sz_Path ) - 1 ] != '\\' ) )
-		L_strcat( sz_Path, "/" );
-
+	//TODO: this all needs to be revisited at some point
+	const char *sz_Path = M_MF()->mst_ExternIni.asz_PathHelp.c_str();
 	sprintf(asz_Name, "%s%s", sz_Path, _psz_Name);
 	strcat(asz_Name, ".htm");
 	if(!ShellExecute(NULL, "open", asz_Name, NULL, NULL, SW_SHOWMAXIMIZED))

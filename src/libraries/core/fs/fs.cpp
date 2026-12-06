@@ -6,6 +6,7 @@
 
 #if CORE_SYSTEM == CORE_SYSTEM_WINDOWS
 #	include <ShlObj.h>
+#	include <Shlwapi.h>
 #	include <direct.h>
 #elif CORE_SYSTEM == CORE_SYSTEM_LINUX
 #	include <unistd.h>
@@ -23,7 +24,7 @@ std::string core::fs::FileSystem::GetExecutablePath()
 #if CORE_SYSTEM == CORE_SYSTEM_WINDOWS
 	char filename[ 255 ];
 	GetModuleFileName( nullptr, filename, sizeof( filename ) );
-	return NormalizePath( filename );
+	return filename;//NormalizePath( filename );
 #elif CORE_SYSTEM == CORE_SYSTEM_LINUX
 	char filename[ 255 ];
 	readlink( "/proc/self/exe", filename, sizeof( filename ) );
@@ -33,13 +34,27 @@ std::string core::fs::FileSystem::GetExecutablePath()
 #endif
 }
 
+std::string core::fs::FileSystem::GetExecutableDir()
+{
+	const std::string path = GetExecutablePath();
+	const auto        pos  = path.rfind( PATH_SEPERATOR );
+	if ( pos == std::string::npos )
+	{
+		return {};
+	}
+
+	return path.substr( 0, pos );
+}
+
 std::string core::fs::FileSystem::GetAppDataPath( const std::string &appName )
 {
 #if CORE_SYSTEM == CORE_SYSTEM_WINDOWS
 	char home[ MAX_PATH ];
 	if ( SUCCEEDED( SHGetFolderPath( nullptr, CSIDL_APPDATA, nullptr, 0, home ) ) )
 	{
-		return NormalizePath( home ) + "/" + appName;
+		std::string out = NormalizePath( home );
+		out += PATH_SEPERATOR;
+		return out + appName;
 	}
 
 	return {};
@@ -64,7 +79,13 @@ std::string core::fs::FileSystem::GetAppDataPath( const std::string &appName )
 
 std::string core::fs::FileSystem::NormalizePath( std::string path )
 {
-	std::replace( path.begin(), path.end(), '\\', '/' );
+	std::replace( path.begin(), path.end(),
+#if CORE_SYSTEM == CORE_SYSTEM_WINDOWS
+	              '/', '\\'
+#else
+	              '\\', '/'
+#endif
+	);
 
 	size_t p;
 	if ( path.size() >= 2 && std::isalpha( path[ 0 ] ) && path[ 1 ] == ':' )
@@ -142,7 +163,7 @@ bool core::fs::FileSystem::CreateLocalPath( const std::string &path )
 	for ( const auto &i : path )
 	{
 		dir.push_back( i );
-		if ( dir.size() > 1 && i == '/' || dir.size() == path.size() )
+		if ( dir.size() > 1 && i == PATH_SEPERATOR || dir.size() == path.size() )
 		{
 			if ( fs_mkdir( dir.c_str() ) == -1 && errno == ENOENT )
 			{
@@ -175,6 +196,27 @@ time_t core::fs::FileSystem::GetLocalFileTimestamp( const std::string &path )
 	struct stat attr = {};
 	stat( path.c_str(), &attr );
 	return attr.st_mtime;
+}
+
+std::string core::fs::FileSystem::GetRelativePath( const std::string &path )
+{
+#if CORE_SYSTEM == CORE_SYSTEM_WINDOWS
+	const std::string dir = GetExecutableDir();
+	if ( dir.empty() )
+	{
+		return path;
+	}
+
+	char tmp[ MAX_PATH ] = "";
+	if ( !PathRelativePathTo( tmp, dir.c_str(), FILE_ATTRIBUTE_DIRECTORY, path.c_str(), FILE_ATTRIBUTE_NORMAL ) )
+	{
+		return path;
+	}
+
+	return tmp;
+#else
+#	error "IMPLEMENT ME!"
+#endif
 }
 
 std::string core::fs::FileSystem::GetTemporaryPath()

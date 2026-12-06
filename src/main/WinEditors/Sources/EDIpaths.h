@@ -72,17 +72,14 @@
 #endif
 
 /* Some files */
-#define EDI_Csz_ExternalIniFile "Jade.ini"
-#define EDI_Csz_ExternalHelp	"JadeHelp"
-#define EDI_Csz_FrameIniFile	"MainFrame"
-#define EDI_Csz_DefaultDesktop	"Default"
-#define EDI_Csz_NameDesktop		"Desktop.dsk"
-#define EDI_Csz_NameToolBar		"ToolBar.dsk"
-#define EDI_Csz_DefaultKitNames "KitNames.ini"
-#define EDI_Csz_AdminUserName	"Admin"
-#define EDI_Csz_LockedFileRead	"__locked__.r"
-#define EDI_Csz_LockedFileWrite "__locked__.w"
-#define EDI_Csz_LockedFileOpen	"__locked__.o"
+#	define EDI_Csz_UserConfig      "config.acm"
+#	define EDI_Csz_DefaultConfig   "default.acm"
+#	define EDI_Csz_FrameIniFile    "MainFrame"
+#	define EDI_Csz_DefaultDesktop  "Default"
+#	define EDI_Csz_NameDesktop     "Desktop.dsk"
+#	define EDI_Csz_DefaultKitNames "KitNames.ini"
+#	define EDI_Csz_AdminUserName   "Admin"
+#	define EDI_Csz_LockedFileWrite "__locked__.w"
 
 /*$2
  -----------------------------------------------------------------------------------------------------------------------

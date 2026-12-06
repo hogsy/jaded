@@ -22,13 +22,28 @@
 
 namespace core::fs
 {
+#if CORE_SYSTEM == CORE_SYSTEM_WINDOWS
+	static constexpr unsigned char PATH_SEPERATOR = '\\';
+#else// any other reasonable platform
+	static constexpr unsigned char PATH_SEPERATOR = '/';
+#endif
+
 	class FileSystem
 	{
 	public:
 		FileSystem()  = default;
 		~FileSystem() = default;
 
+		/**
+		 * Returns the full path to the executable.
+		 */
 		static std::string GetExecutablePath();
+
+		/**
+		 * Returns the directory of the executable.
+		 */
+		static std::string GetExecutableDir();
+
 		static std::string GetAppDataPath( const std::string &appName );
 		static std::string NormalizePath( std::string path );
 
@@ -49,6 +64,8 @@ namespace core::fs
 
 		static size_t GetLocalFileSize( const std::string &path );
 		static time_t GetLocalFileTimestamp( const std::string &path );
+
+		static std::string GetRelativePath( const std::string &path );
 
 		/**
 		 * Creates a temporary location files can be written out to.

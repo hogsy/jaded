@@ -791,10 +791,10 @@ BOOL EDI_cl_MainFrame::b_CloseWorkspace(BOOL _b_Update)
 	}
 
 	/* Is there a project ? */
-	if(mst_ExternIni.asz_DataBigFileName[0] != '\0')
+	if ( BIG_Handle() != nullptr )
 	{
 		/* Inform editors */
-		for(i = 0; i < EDI_C_MaxViews; i++) po_GetViewWithNum(i)->CloseProject();
+		for ( i = 0; i < EDI_C_MaxViews; i++ ) po_GetViewWithNum( i )->CloseProject();
 	}
 
 	return TRUE;

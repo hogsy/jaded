@@ -17,6 +17,10 @@ include_directories(dlls)
 add_subdirectory(dlls/JPEGLIB)
 add_subdirectory(dlls/MPEGLIB)
 
+add_subdirectory(extern/acm)
+set_target_properties(acm PROPERTIES FOLDER "External")
+set_target_properties(acm-tests PROPERTIES FOLDER "External")
+
 add_subdirectory(extern/ode)
 
 set(LZ4_BUILD_CLI OFF CACHE BOOL "")

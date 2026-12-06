@@ -391,10 +391,10 @@ public:
 public:
 	struct
 	{
-		char			asz_DataBigFileName[L_MAX_PATH];
+		std::string     asz_DataBigFileName;
+		std::string     asz_PathHelp;
 		WINDOWPLACEMENT st_Placement;
-		BOOL			b_SynchroEditorsData;
-		char			asz_PathHelp[L_MAX_PATH];
+		BOOL            b_SynchroEditorsData;
 	} mst_ExternIni;
 
 /*$2
@@ -458,7 +458,7 @@ public:
 	void				SaveIni(void);
 
 	void				UpdateMainFrameTitle(void);
-	void				OpenProject(const char *);
+	bool                OpenProject( const char * );
 	BOOL				b_CloseProject(BOOL);
 
 	void				BeforeEngine(void);

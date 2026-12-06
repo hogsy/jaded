@@ -11,6 +11,8 @@
 #	include <Windowsx.h>
 #endif
 
+#include "acm/acm.h"
+
 #include "MainSharedSystem.h"
 
 #include "core/fs/fs.h"
@@ -31,6 +33,7 @@
 #include "GDInterface/GDIrasters.h"
 #include "GDInterface/GDInterface.h"
 #include "AppVersion.h"
+#include "EDIpaths.h"
 
 #include "ImGuiInterface.h"
 
@@ -389,6 +392,33 @@ static void OpenBFCallback( void *userdata, const char *const *filelist, int )
 	*status = true;
 }
 
+static std::string GetDefaultBFPath()
+{
+	if ( !jaded::sys::launchOperations.projectFile.empty() )
+	{
+		return jaded::sys::launchOperations.projectFile;
+	}
+
+	static constexpr char DEFAULT_BF[] = "Rayman4.bf";
+
+	AcmBranch *root = acm_load_file( EDI_Csz_UserConfig, "config" );
+	if ( root == nullptr )
+	{
+		root = acm_load_file( EDI_Csz_DefaultConfig, "config" );
+		if ( root == nullptr )
+		{
+			return DEFAULT_BF;
+		}
+	}
+
+	// players only want one thing, and it's disgusting
+	const std::string path = acm_get_string( root, "dataBigFileName", DEFAULT_BF );
+
+	acm_branch_destroy( root );
+
+	return path;
+}
+
 #if CORE_SYSTEM == CORE_SYSTEM_WINDOWS
 extern int EDI_EditorWin32Execution( HINSTANCE );
 #endif
@@ -491,13 +521,8 @@ static int core_main( int argc, char **argv )
 	ENG_InitApplication();
 
 	// Default big file name
-	const char *projectFile = "Rayman4.bf";
-	if ( !jaded::sys::launchOperations.projectFile.empty() )
-	{
-		projectFile = jaded::sys::launchOperations.projectFile.c_str();
-	}
-
-	snprintf( MAI_gst_InitStruct.asz_ProjectName, sizeof( MAI_gst_InitStruct.asz_ProjectName ), "%s", projectFile );
+	const std::string bf = GetDefaultBFPath();
+	snprintf( MAI_gst_InitStruct.asz_ProjectName, sizeof( MAI_gst_InitStruct.asz_ProjectName ), "%s", bf.c_str() );
 	if ( !BIG_Open( MAI_gst_InitStruct.asz_ProjectName ) )
 	{
 		static constexpr SDL_DialogFileFilter FILTERS[] = {
