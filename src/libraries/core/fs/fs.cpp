@@ -22,9 +22,9 @@
 std::string core::fs::FileSystem::GetExecutablePath()
 {
 #if CORE_SYSTEM == CORE_SYSTEM_WINDOWS
-	char filename[ 255 ];
+	char filename[ MAX_PATH ];
 	GetModuleFileName( nullptr, filename, sizeof( filename ) );
-	return filename;//NormalizePath( filename );
+	return NormalizePath( filename );
 #elif CORE_SYSTEM == CORE_SYSTEM_LINUX
 	char filename[ 255 ];
 	readlink( "/proc/self/exe", filename, sizeof( filename ) );
