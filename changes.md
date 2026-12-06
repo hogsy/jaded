@@ -1,19 +1,25 @@
 Jaded - Community Patched Jade Engine
 -----------------------------------------------------------
 
-xxxx-xx-xx (v0.5)
-- Added 'IO_JoyGetType' script method, which will return a numerical value for the specified controller index (hogsy)
-    	INO_JOYSTICK_TYPE_GENERIC   0
-    	INO_JOYSTICK_TYPE_XBOX      1
-    	INO_JOYSTICK_TYPE_PS        2
-    	INO_JOYSTICK_TYPE_NS        3
-    	INO_JOYSTICK_TYPE_GC        4
-    	INO_JOYSTICK_TYPE_WII       5
-- Added prompt to pick BF if the default isn't found (hogsy)
-- Script errors will now appear in release builds if enabled, or if using editor (hogsy)
-- Fixed altering materials not refreshing side-panel under 3D view (#61) (Teloru)
+## xxxx-xx-xx (v0.5)
+- Added 'IO_JoyGetType' script method, which will return a numerical value for the specified controller index
+  - `INO_JOYSTICK_TYPE_GENERIC  = 0`
+  - `INO_JOYSTICK_TYPE_XBOX     = 1`
+  - `INO_JOYSTICK_TYPE_PS       = 2`
+  - `INO_JOYSTICK_TYPE_NS       = 3`
+  - `INO_JOYSTICK_TYPE_GC       = 4`
+  - `INO_JOYSTICK_TYPE_WII      = 5`
+- Added prompt to pick BF if the default isn't found
+- Added notifications + reworked application loop for the editor ([PR](https://github.com/hogsy/jaded/pull/76))
+- Added new internal logger for messages
+- Added Ignore and Ignore All options for script error pop-up
+- Deprecated `Jade.ini` config, it's replaced by `default.acm` and `config.acm`
+- Game now defaults to the BF specified in `config.acm`, and then `default.acm` if the former isn't available
+- Script errors will now appear in release builds if enabled, or if using editor
+- Fixed altering materials not refreshing side-panel under 3D view (#61) (Thanks to Teloru!)
+- Fixed size printout when running BF check
 
-2026-07-03 (v0.4.1)
+## 2026-07-03 (v0.4.1)
 - Added '/legacy' argument which can be used if you're loading the original leaked BF (#62) (hogsy)
 - Fixed memory alloc error message displaying requested block size incorrectly (bc4cdc1) (hogsy)
 - Fixed crash on script error caused by an invalid object (11086f2) (hogsy)
@@ -21,7 +27,7 @@ xxxx-xx-xx (v0.5)
 - Fixed a few possible collision related issues (ebb6866) (Droolie)
 - Removed crash reporting utility due to abuse (hogsy)
 
-2026-01-18 (v0.4.0)
+## 2026-01-18 (v0.4.0)
 Huge thanks to ShowinGrowin and solemnwarning for contributing to this release!
 - Added an option to export models to Valve's SMD format (this currently excludes bones + animations). (hogsy)
 - Added '/profile' argument; disables the fps cap on launch for profiling. (hogsy)
@@ -53,7 +59,7 @@ Huge thanks to ShowinGrowin and solemnwarning for contributing to this release!
 - Fixed AfterDisplay being called before BeforeDisplay in some situations. Not sure why they were doing this... (hogsy)
     ~ This also rectifies a flickering effect seen when switching transform modes in the 3D view
 
-2024-02-10 (v0.3.0)
+## 2024-02-10 (v0.3.0)
 - Jaded will now launch directly into the game, use '/editor' launch argument to start with editor (https://github.com/hogsy/jaded/issues/8)
 	+ Added '/console' launch option, which will show an external console window for debugging/troubleshooting without the editor
 	+ Added '/width <value>' and '/height <value>' which can be used to force a specific width/height for the game window
@@ -83,7 +89,7 @@ Huge thanks to ShowinGrowin and solemnwarning for contributing to this release!
 - Removed DirectX 8 renderer (https://github.com/hogsy/jaded/issues/24)
 - Removed P4 library dependencies
 
-2023-07-23 (v0.2.0)
+## 2023-07-23 (v0.2.0)
 - Added support for anisotropic filtering (automatically used if texture is using mipmaps w/ max supported samples)
 - Added 'legal.txt' that includes a disclaimer, and legal notices for other libraries we're using (or will be using)
 - Fixed "Export World To Mad..." option causing a crash (https://github.com/OldTimes-Software/jaded/issues/2)
@@ -110,15 +116,15 @@ Huge thanks to ShowinGrowin and solemnwarning for contributing to this release!
 - Additional assertions have been introduced to try and catch other faults, with better error handling in these situations
 - Continued massaging in JADEFUSION changes
 
-2023-04-19
+## 2023-04-19
 - Introduced fix for ShiftUsingNormal flag using wrong variable for storage (thanks Droolie!)
 	WARNING: this will break materials using fur in the original leaked BF, to resolve please use Droolie's patched BF via the link below.
 	https://www.raymanpc.com/forum/viewtopic.php?t=75066
 
-2023-04-13
+## 2023-04-13
 - Changed drag-camera shortcut to use SHIFT instead of ALT, as ALT is causing problems (UNDONE)
 
-2023-04-12
+## 2023-04-12
 - Fixed spelling for dialog presented when closing world without saving
 - Fixed 3D view displaying incorrectly if selection/toolbox dialog is not enabled
 - Removed some redundant checks
@@ -126,7 +132,7 @@ Huge thanks to ShowinGrowin and solemnwarning for contributing to this release!
 - Now using C standard stdint.h, rather than Ubisoft's own, given we no longer live in the dark ages
 - Continued massaging in JADEFUSION changes (lightmap generation is partially in as of last release + other minor bits in this one)
 
-2023-04-11 (big thanks to MaeDaGoof for help with testing and Droolie for additional fixes!)
+## 2023-04-11 (big thanks to MaeDaGoof for help with testing and Droolie for additional fixes!)
 - Fixed 3D View objects list not updating when it should
 - Fixed an oversight with the group association function (thanks to Droolie!)
 - Fixed paletted textures not working for DX8 renderer w/ some GPUs/drivers
@@ -138,11 +144,11 @@ Huge thanks to ShowinGrowin and solemnwarning for contributing to this release!
 - Removed Perforce tool panels and eliminated Perforce-related requests
 - Incorporated remaining changes from Droolie's fork to ensure compatibility with patch
 
-2023-01-31
+## 2023-01-31
 - Fixed pixel format failing to set for some GPUs (thanks to Nimitz for their help testing!)
 - Fixed a crash that could occur after destroying and creating the GL context
 
-2023-01-30 (big thanks to MaeDaGoof for help with testing!)
+## 2023-01-30 (big thanks to MaeDaGoof for help with testing!)
 - Added support for MSAA and alpha-to-coverage if available (OpenGL only + disabled by default)
 - Added a new "Anti Aliasing" option under 3D View Options
 - Added shortcut for RayDevWiki under Help menu
@@ -155,7 +161,7 @@ Huge thanks to ShowinGrowin and solemnwarning for contributing to this release!
 - A debug dump will automatically be generated, if possible, if and when the application crashes
 	(this won't catch *all* cases right now but I'll improve on it next time)
 
-2023-01-22
+## 2023-01-22
 - Added "Limit FPS" toggle under Engine menu
 - Added more information to display upon saving a map (including time taken)
 - Added some additional sanity checks for Preview pane in Prefabs browser
@@ -166,14 +172,14 @@ Huge thanks to ShowinGrowin and solemnwarning for contributing to this release!
 - Renamed editor executable to JadedEditor to avoid conflicts with other fan bug-fixes
 - Disabled prompt if warnings are present in log (obnoxious and unnecessary imo)
 
-2023-01-16
+## 2023-01-16
 - Overhauled joystick input to use SDL2's game controller API instead of DirectInput
 	+ Fixed input issue when unplugging a controller at run-time
 	+ You can now unplug/plug a controller in during run-time to your hearts content <3
 - Disabled FPS cap for now (will provide a toggle next release)
 - Fixed a crash when attempting to open a different level from the browser while the engine is active
 
-2023-01-15
+## 2023-01-15
 - Enabled "Jade Fusion" clipboard toggle for material editor
 - Cleaned up elements of the interface to display better with new common controls
 - Continued removing Perforce integration
@@ -189,7 +195,7 @@ Huge thanks to ShowinGrowin and solemnwarning for contributing to this release!
 - Fixed error dialog when performing check on BF
 - Fixed BF check displaying nothing for some invalid entries, now will display key if no valid name exists
 
-2023-01-05
+## 2023-01-05
 - Rotating and moving the camera around should no longer slow to a crawl, particularly with the browser open
 - Introduced a rough FPS cap when running the engine within the editor
 - Editor will now use newer common controls (i.e. more modern appearance)
