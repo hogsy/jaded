@@ -926,7 +926,7 @@ void ANI_ResolveRefs(OBJ_tdst_GameObject *_pst_GO)
 	if ( ul_Model == BIG_C_InvalidIndex )
 	{
 		char asz_Log[ 100 ];
-		snprintf( asz_Log, sizeof( asz_Log ), "No Skeleton for %s ...\n", _pst_GO->sz_Name );
+		snprintf( asz_Log, sizeof( asz_Log ), "No Skeleton for %s ...", _pst_GO->sz_Name );
 		ERR_LogPrint( asz_Log );
 	}
 

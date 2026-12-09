@@ -395,10 +395,8 @@ void EOUT_cl_Frame::ChangeWorld(BIG_INDEX _ul_Index, BOOL _b_CanSend)
 	AfxGetApp()->DoWaitCursor(1);
 
 	/* Info in log */
-	sprintf(asz_Name, "%s %s", EOUT_STR_Csz_LoadWorld, BIG_NameFile(_ul_Index));
+	snprintf(asz_Name, sizeof( asz_Name ), "%s %s", EOUT_STR_Csz_LoadWorld, BIG_NameFile(_ul_Index));
 	LINK_PrintStatusMsg(asz_Name);
-    strcat(asz_Name,"\n");
-    ERR_LogPrint(asz_Name);
 
 	//Disable ODE Edition Mode
 	DDD()->uc_EditODE = 0;

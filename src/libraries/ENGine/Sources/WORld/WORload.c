@@ -756,7 +756,7 @@ void WOR_World_CheckFather(OBJ_tdst_GameObject *_pst_GO, WOR_tdst_World *_pst_Wo
 					snprintf
 					(
 						asz_Log, sizeof( asz_Log ),
-						"The Father [%s] of the GameObject [%s] was not in the World and has been removed\n",
+						"The Father [%s] of the GameObject [%s] was not in the World and has been removed",
 						asz_FatherName,
 						asz_Name
 					);
@@ -769,7 +769,7 @@ void WOR_World_CheckFather(OBJ_tdst_GameObject *_pst_GO, WOR_tdst_World *_pst_Wo
 					snprintf
 					(
 						asz_Log, sizeof( asz_Log ),
-						"The Father [%s] of the Bone [%s] was not in the World and has been removed\n",
+						"The Father [%s] of the Bone [%s] was not in the World and has been removed",
 						asz_FatherName,
 						asz_Name
 					);
