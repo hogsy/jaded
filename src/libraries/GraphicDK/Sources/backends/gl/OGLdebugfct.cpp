@@ -11,7 +11,7 @@
 #include "BASe/BAStypes.h"
 #include "BASe/CLIbrary/CLIstr.h"
 #include "OGLdebugfct.h"
-#include "OGLinit.h"
+#include "gl.h"
 
 /*
  ===================================================================================================

@@ -238,8 +238,9 @@ add_library(Jaded-Gfx OBJECT
         Sources/backends/gl/OGLCloneDraw.cpp
         Sources/backends/gl/OGLdebugfct.cpp
         Sources/backends/gl/OGLdebugfct.h
-        Sources/backends/gl/OGLinit.cpp
-        Sources/backends/gl/OGLinit.h
+        Sources/backends/gl/gl.cpp
+        Sources/backends/gl/gl.h
+        Sources/backends/gl/gl_occlusion.cpp
         Sources/backends/gl/OGLrenderstate.cpp
         Sources/backends/gl/OGLrenderstate.h
         Sources/backends/gl/OGLrequest.cpp

@@ -4,7 +4,7 @@
 
 #include "Precomp.h" 
 
-#include "OGLinit.h"
+#include "gl.h"
 #include "OGLWater.h"
 
 static void CreateGlobalReflectionTexture()

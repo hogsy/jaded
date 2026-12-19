@@ -31,7 +31,7 @@
 
 #ifdef WTR_OGL_VERSION
 #define WTR_ComputeOriginalsUV
-#include "backends/gl/OGLinit.h"
+#	include "backends/gl/gl.h"
 
 // God fucking damn it Ubisoft
 // TODO: consolidate GL specific code into GL specific driver!! ~hogsy

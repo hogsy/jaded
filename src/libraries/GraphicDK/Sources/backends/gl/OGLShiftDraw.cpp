@@ -11,7 +11,7 @@
 #include "GDInterface/GDInterface.h"
 #include "GDInterface/GDIrequest.h"
 #include "GDInterface/GDIrasters.h"
-#include "OGLinit.h"
+#include "gl.h"
 #include "OGLtex.h"
 #include "GEOmetric/GEO_STRIP.h"
 

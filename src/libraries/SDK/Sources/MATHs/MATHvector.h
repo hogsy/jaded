@@ -135,7 +135,7 @@ _inline_ void MATH_InitVector(MATH_tdst_Vector *VDst, float x, float y, float z)
     Note:   Makes Vdest=A+B;
  ===================================================================================================
  */
-_inline_ void MATH_AddVector(MATH_tdst_Vector *VDst, MATH_tdst_Vector *A, MATH_tdst_Vector *B)
+_inline_ void MATH_AddVector(MATH_tdst_Vector *VDst, const MATH_tdst_Vector *A, const MATH_tdst_Vector *B)
 {
     VDst->x = fAdd(A->x, B->x);
     VDst->y = fAdd(A->y, B->y);
@@ -149,7 +149,7 @@ _inline_ void MATH_AddVector(MATH_tdst_Vector *VDst, MATH_tdst_Vector *A, MATH_t
     Note:   Makes A+=B
  ===================================================================================================
  */
-_inline_ void MATH_AddEqualVector(MATH_tdst_Vector *A, MATH_tdst_Vector *B)
+_inline_ void MATH_AddEqualVector(MATH_tdst_Vector *A, const MATH_tdst_Vector *B)
 {
     A->x += B->x;
     A->y += B->y;

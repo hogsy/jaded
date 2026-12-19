@@ -17,8 +17,8 @@
 
 #include "TEXture/TEXstruct.h"
 #include "TEXture/TEXfile.h"
-#include "OGLinit.h"
-#include "BASe/BAStypes.h"
+#	include "gl.h"
+#	include "BASe/BAStypes.h"
 
 
 #if defined (__cplusplus) && !defined(JADEFUSION)

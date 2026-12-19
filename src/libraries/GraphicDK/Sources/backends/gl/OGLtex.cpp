@@ -17,7 +17,7 @@
 #include "TEXture/TEXconvert.h"
 #include "TEXture/TEXmemory.h"
 
-#include "OGLinit.h"
+#include "gl.h"
 #include "OGLtex.h"
 
 #ifdef ACTIVE_EDITORS

@@ -12,7 +12,7 @@
 #include "ddraw.h"
 #include "GDInterface/GDInterface.h"
 #include "GDInterface/GDIrequest.h"
-#include "OGLinit.h"
+#include "gl.h"
 #include "OGLtex.h"
 #include "OGLrequest.h"
 #include "BASe/MEMory/MEM.h"

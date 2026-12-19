@@ -8,17 +8,9 @@
 #include "Precomp.h"
 
 #include "math.h" /* our math module */
-#include "stdio.h"
 #include "BASe/ERRors/ERRasser.h"
 
 #ifdef _DEBUG
-#ifdef PSX2_TARGET
-#define _isnan	isnanf
-#endif
-
-#ifdef _GAMECUBE
-#define _isnan	isnan
-#endif
 
 void MATH_CheckMatrix(MATH_tdst_Matrix *_pst_Matrix, char *psz_Text)
 {

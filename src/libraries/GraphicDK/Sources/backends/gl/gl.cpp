@@ -16,7 +16,7 @@
 #include "GDInterface/GDInterface.h"
 #include "GDInterface/GDIrequest.h"
 #include "GDInterface/GDIrasters.h"
-#include "OGLinit.h"
+#include "gl.h"
 #include "OGLtex.h"
 #include "GEOmetric/GEO_STRIP.h"
 #include "ENGine/Sources/MoDiFier/MDFmodifier_SPG2.h"

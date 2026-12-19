@@ -32,7 +32,7 @@
 #include "TEXture/TEXcubemap.h"
 
 #include "backends/gl/OGLtex.h"
-#include "backends/gl/OGLinit.h"
+#include "backends/gl/gl.h"
 #include "backends/gl/OGLrequest.h"
 
 #include "SELection/SELection.h"

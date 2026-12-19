@@ -8,8 +8,8 @@
 /* Aim: OpenGL render state */
 #include "Precomp.h"
 
-#include "OGLinit.h"
-#include "BASe/BAStypes.h"
+#include "gl.h"
+
 #include "TEXture/TEXstruct.h"
 
 
